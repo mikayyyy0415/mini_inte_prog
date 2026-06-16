@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Data Reporting System</title>
+<style>
+          /* ── Reset & Base ── */
+          *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+          body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f1117;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 2rem 1.5rem 4rem;
+          }
+
+          /* ── Page Header ── */
+          .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+          }
+          .page-header .badge {
+            display: inline-block;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 999px;
+            padding: .25rem .85rem;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: .9rem;
+          }
+          .page-header h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: .4rem;
+          }
+          .page-header p {
+            color: #64748b;
+            font-size: .9rem;
+          }
+
+          /* ── Stats Bar ── */
+          .stats {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+          }
+          .stat-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: .75rem 1.4rem;
+            text-align: center;
+            min-width: 110px;
+          }
+          .stat-card .num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6366f1;
+          }
+          .stat-card .lbl {
+            font-size: .72rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+          }
+
+          /* ── Pipeline Banner ── */
+          .pipeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+          }
+          .pipe-step {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: .3rem .7rem;
+            font-size: .75rem;
+            font-weight: 600;
+            color: #38bdf8;
+          }
+          .pipe-arrow { color: #475569; font-size: .8rem; }
+
+          /* ── Table wrapper ── */
+          .table-wrap {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid #1e293b;
+            box-shadow: 0 4px 32px rgba(0,0,0,.4);
+          }
+          table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .85rem;
+            min-width: 900px;
+          }
+          thead tr {
+            background: #0f172a;
+          }
+          thead th {
+            padding: .9rem 1rem;
+            text-align: left;
+            font-size: .7rem;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            border-bottom: 1px solid #1e293b;
+            white-space: nowrap;
+          }
+          tbody tr {
+            background: #141920;
+            transition: background .15s;
+          }
+          tbody tr:nth-child(even) { background: #161d27; }
+          tbody tr:hover { background: #1e2940; }
+          td {
+            padding: .85rem 1rem;
+            vertical-align: top;
+            border-bottom: 1px solid #1a2233;
+          }
+
+          /* ── Cell helpers ── */
+          .id-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#6366f1,#8b5cf6);
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+          }
+          .name { font-weight: 600; color: #e2e8f0; }
+          .username {
+            color: #6366f1;
+            font-size: .78rem;
+            font-family: monospace;
+          }
+          a { color: #38bdf8; text-decoration: none; }
+          a:hover { text-decoration: underline; }
+          .city-tag {
+            display: inline-block;
+            background: #0f2235;
+            color: #38bdf8;
+            border: 1px solid #1e4060;
+            border-radius: 5px;
+            padding: .15rem .5rem;
+            font-size: .73rem;
+          }
+          .company {
+            font-size: .78rem;
+            color: #a78bfa;
+            font-weight: 600;
+          }
+          .catchphrase {
+            font-size: .7rem;
+            color: #64748b;
+            font-style: italic;
+            margin-top: .15rem;
+          }
+          .phone { font-size: .78rem; color: #94a3b8; }
+
+          /* ── Footer ── */
+          .footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: .75rem;
+            color: #334155;
+          }
+          .footer span { color: #475569; }
+        </style>
+</head>
+<body>
+<div class="page-header">
+<div class="badge">Systems Integration · Mini Project</div>
+<h1>User Data Reporting System</h1>
+<p>API → Python → JSON → XML → XSLT → HTML</p>
+</div>
+<div class="stats">
+<div class="stat-card">
+<div class="num">10</div>
+<div class="lbl">Total Users</div>
+</div>
+<div class="stat-card">
+<div class="num">10</div>
+<div class="lbl">With Company</div>
+</div>
+<div class="stat-card">
+<div class="num">10</div>
+<div class="lbl">Cities Mapped</div>
+</div>
+</div>
+<div class="pipeline">
+<div class="pipe-step">API</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">Python</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">JSON</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">XML</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">XSLT</div>
+<div class="pipe-arrow">→</div>
+<div class="pipe-step">HTML ✓</div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>#</th>
+<th>Name</th>
+<th>Email</th>
+<th>Phone</th>
+<th>City</th>
+<th>Website</th>
+<th>Company</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><span class="id-badge">1</span></td>
+<td>
+<div class="name">Leanne Graham</div>
+<div class="username">@Bret</div>
+</td>
+<td><a href="mailto:Sincere@april.biz">Sincere@april.biz</a></td>
+<td><span class="phone">1-770-736-8031 x56442</span></td>
+<td><span class="city-tag">Gwenborough</span></td>
+<td><a target="_blank" href="https://hildegard.org">hildegard.org</a></td>
+<td>
+<div class="company">Romaguera-Crona</div>
+<div class="catchphrase">Multi-layered client-server neural-net</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">2</span></td>
+<td>
+<div class="name">Ervin Howell</div>
+<div class="username">@Antonette</div>
+</td>
+<td><a href="mailto:Shanna@melissa.tv">Shanna@melissa.tv</a></td>
+<td><span class="phone">010-692-6593 x09125</span></td>
+<td><span class="city-tag">Wisokyburgh</span></td>
+<td><a target="_blank" href="https://anastasia.net">anastasia.net</a></td>
+<td>
+<div class="company">Deckow-Crist</div>
+<div class="catchphrase">Proactive didactic contingency</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">3</span></td>
+<td>
+<div class="name">Clementine Bauch</div>
+<div class="username">@Samantha</div>
+</td>
+<td><a href="mailto:Nathan@yesenia.net">Nathan@yesenia.net</a></td>
+<td><span class="phone">1-463-123-4447</span></td>
+<td><span class="city-tag">McKenziehaven</span></td>
+<td><a target="_blank" href="https://ramiro.info">ramiro.info</a></td>
+<td>
+<div class="company">Romaguera-Jacobson</div>
+<div class="catchphrase">Face to face bifurcated interface</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">4</span></td>
+<td>
+<div class="name">Patricia Lebsack</div>
+<div class="username">@Karianne</div>
+</td>
+<td><a href="mailto:Julianne.OConner@kory.org">Julianne.OConner@kory.org</a></td>
+<td><span class="phone">493-170-9623 x156</span></td>
+<td><span class="city-tag">South Elvis</span></td>
+<td><a target="_blank" href="https://kale.biz">kale.biz</a></td>
+<td>
+<div class="company">Robel-Corkery</div>
+<div class="catchphrase">Multi-tiered zero tolerance productivity</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">5</span></td>
+<td>
+<div class="name">Chelsey Dietrich</div>
+<div class="username">@Kamren</div>
+</td>
+<td><a href="mailto:Lucio_Hettinger@annie.ca">Lucio_Hettinger@annie.ca</a></td>
+<td><span class="phone">(254)954-1289</span></td>
+<td><span class="city-tag">Roscoeview</span></td>
+<td><a target="_blank" href="https://demarco.info">demarco.info</a></td>
+<td>
+<div class="company">Keebler LLC</div>
+<div class="catchphrase">User-centric fault-tolerant solution</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">6</span></td>
+<td>
+<div class="name">Mrs. Dennis Schulist</div>
+<div class="username">@Leopoldo_Corkery</div>
+</td>
+<td><a href="mailto:Karley_Dach@jasper.info">Karley_Dach@jasper.info</a></td>
+<td><span class="phone">1-477-935-8478 x6430</span></td>
+<td><span class="city-tag">South Christy</span></td>
+<td><a target="_blank" href="https://ola.org">ola.org</a></td>
+<td>
+<div class="company">Considine-Lockman</div>
+<div class="catchphrase">Synchronised bottom-line interface</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">7</span></td>
+<td>
+<div class="name">Kurtis Weissnat</div>
+<div class="username">@Elwyn.Skiles</div>
+</td>
+<td><a href="mailto:Telly.Hoeger@billy.biz">Telly.Hoeger@billy.biz</a></td>
+<td><span class="phone">210.067.6132</span></td>
+<td><span class="city-tag">Howemouth</span></td>
+<td><a target="_blank" href="https://elvis.io">elvis.io</a></td>
+<td>
+<div class="company">Johns Group</div>
+<div class="catchphrase">Configurable multimedia task-force</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">8</span></td>
+<td>
+<div class="name">Nicholas Runolfsdottir V</div>
+<div class="username">@Maxime_Nienow</div>
+</td>
+<td><a href="mailto:Sherwood@rosamond.me">Sherwood@rosamond.me</a></td>
+<td><span class="phone">586.493.6943 x140</span></td>
+<td><span class="city-tag">Aliyaview</span></td>
+<td><a target="_blank" href="https://jacynthe.com">jacynthe.com</a></td>
+<td>
+<div class="company">Abernathy Group</div>
+<div class="catchphrase">Implemented secondary concept</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">9</span></td>
+<td>
+<div class="name">Glenna Reichert</div>
+<div class="username">@Delphine</div>
+</td>
+<td><a href="mailto:Chaim_McDermott@dana.io">Chaim_McDermott@dana.io</a></td>
+<td><span class="phone">(775)976-6794 x41206</span></td>
+<td><span class="city-tag">Bartholomebury</span></td>
+<td><a target="_blank" href="https://conrad.com">conrad.com</a></td>
+<td>
+<div class="company">Yost and Sons</div>
+<div class="catchphrase">Switchable contextually-based project</div>
+</td>
+</tr>
+<tr>
+<td><span class="id-badge">10</span></td>
+<td>
+<div class="name">Clementina DuBuque</div>
+<div class="username">@Moriah.Stanton</div>
+</td>
+<td><a href="mailto:Rey.Padberg@karina.biz">Rey.Padberg@karina.biz</a></td>
+<td><span class="phone">024-648-3804</span></td>
+<td><span class="city-tag">Lebsackbury</span></td>
+<td><a target="_blank" href="https://ambrose.net">ambrose.net</a></td>
+<td>
+<div class="company">Hoeger LLC</div>
+<div class="catchphrase">Centralized empowering task-force</div>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="footer">
+          Data source: <span>jsonplaceholder.typicode.com/users</span> ·
+          Generated via XSLT transformation
+        </div>
+</body>
+</html>
